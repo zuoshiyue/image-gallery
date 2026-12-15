@@ -1,0 +1,116 @@
+{
+  "generatedAt": "2026-12-15T10:53:40.980Z",
+  "count": 10,
+  "categories": [
+    {
+      "name": "示例",
+      "count": 7
+    },
+    {
+      "name": "风景",
+      "count": 3
+    }
+  ],
+  "items": [
+    {
+      "src": "./photos/%E9%A3%8E%E6%99%AF/%E9%9C%93%E8%99%B9%E8%A1%97.jpg",
+      "title": "霓虹街",
+      "category": "风景",
+      "tags": [],
+      "width": 1500,
+      "height": 1000,
+      "bytes": 47907,
+      "v": "8ea0f450"
+    },
+    {
+      "src": "./photos/%E9%A3%8E%E6%99%AF/%E9%9B%AA%E5%B1%B1.jpg",
+      "title": "雪山",
+      "category": "风景",
+      "tags": [],
+      "width": 1600,
+      "height": 1200,
+      "bytes": 60279,
+      "v": "bebc9484"
+    },
+    {
+      "src": "./photos/%E9%A3%8E%E6%99%AF/%E5%A4%9C%E8%88%AA.jpg",
+      "title": "夜航",
+      "category": "风景",
+      "tags": [],
+      "width": 1600,
+      "height": 1100,
+      "bytes": 47677,
+      "v": "7281689d"
+    },
+    {
+      "src": "./photos/%E7%A4%BA%E4%BE%8B/%E6%99%A8%E9%9B%BE%E6%9E%97.jpg",
+      "title": "晨雾林",
+      "category": "示例",
+      "tags": [],
+      "width": 1100,
+      "height": 1500,
+      "bytes": 43691,
+      "v": "21a72e4b"
+    },
+    {
+      "src": "./photos/%E7%A4%BA%E4%BE%8B/%E6%B5%B7%E9%9B%BE.jpg",
+      "title": "海雾",
+      "category": "示例",
+      "tags": [],
+      "width": 1400,
+      "height": 1400,
+      "bytes": 55661,
+      "v": "bf1af195"
+    },
+    {
+      "src": "./photos/%E7%A4%BA%E4%BE%8B/%E6%9E%81%E5%85%89%E5%B8%A6.jpg",
+      "title": "极光带",
+      "category": "示例",
+      "tags": [],
+      "width": 1200,
+      "height": 1600,
+      "bytes": 53797,
+      "v": "9d961a64"
+    },
+    {
+      "src": "./photos/%E7%A4%BA%E4%BE%8B/%E9%9D%99%E6%B5%B7.jpg",
+      "title": "静海",
+      "category": "示例",
+      "tags": [],
+      "width": 1800,
+      "height": 1100,
+      "bytes": 69690,
+      "v": "ef5fb5d8"
+    },
+    {
+      "src": "./photos/%E7%A4%BA%E4%BE%8B/%E6%9A%96%E9%98%B3%E7%AA%97.jpg",
+      "title": "暖阳窗",
+      "category": "示例",
+      "tags": [],
+      "width": 1200,
+      "height": 1500,
+      "bytes": 53739,
+      "v": "108d5b90"
+    },
+    {
+      "src": "./photos/%E7%A4%BA%E4%BE%8B/%E6%B2%99%E4%B8%98.jpg",
+      "title": "沙丘",
+      "category": "示例",
+      "tags": [],
+      "width": 1600,
+      "height": 1000,
+      "bytes": 46778,
+      "v": "2fb626e8"
+    },
+    {
+      "src": "./photos/%E7%A4%BA%E4%BE%8B/%E8%8B%94%E5%8E%9F.jpg",
+      "title": "苔原",
+      "category": "示例",
+      "tags": [],
+      "width": 1400,
+      "height": 1000,
+      "bytes": 44878,
+      "v": "4a099955"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+name: Build Manifest & Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Build gallery manifest
+        run: node scripts/build-manifest.mjs
+      - name: Commit manifest if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/gallery.json
+          if git diff --cached --quiet; then
+            echo "no data change, skip commit"
+          else
+            git commit -m "chore(data): rebuild gallery manifest"
+            git pull --rebase origin main
+            git push
+          fi
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      # artifact 元数据存在秒级传播延迟，不缓冲时 deploy-pages 会偶发「找不到 artifact」
+      - name: Wait for artifact metadata
+        run: sleep 15
+      - id: deployment
+        uses: actions/deploy-pages@v4

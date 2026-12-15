@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      // 防闪白：必须在 <head> 里内联、非 module、无 defer
+      (function () {
+        try {
+          var t = localStorage.getItem('image-gallery:theme');
+          if (t !== 'light' && t !== 'dark') {
+            t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+          }
+          document.documentElement.setAttribute('data-theme', t);
+        } catch (e) {}
+      })();
+    </script>
+    <meta
+      name="description"
+      content="星轨画廊：按分类整理的个人图片集。瀑布流浏览、灯箱放大、键盘导航，纯静态部署在 GitHub Pages。"
+    />
+    <meta name="theme-color" content="#07090f" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f4f6fb" media="(prefers-color-scheme: light)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="星轨画廊 · 个人图片集" />
+    <meta property="og:description" content="按分类整理的图片画廊：瀑布流浏览、灯箱放大、键盘导航。" />
+    <meta property="og:url" content="https://zuoshiyue.github.io/image-gallery/" />
+    <meta name="twitter:card" content="summary" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%237c8cff'/%3E%3Crect x='6' y='8' width='9' height='11' rx='2' fill='%23fff' opacity='.92'/%3E%3Crect x='17' y='13' width='9' height='11' rx='2' fill='%23fff' opacity='.6'/%3E%3C/svg%3E"
+    />
+    <title>星轨画廊 · 个人图片集</title>
+    <link rel="stylesheet" href="./assets/styles.css?v=20261215.1" />
+  </head>
+  <body>
+    <div class="bg-fx" aria-hidden="true">
+      <span class="orb orb-a"></span>
+      <span class="orb orb-b"></span>
+      <span class="orb orb-c"></span>
+      <span class="grain"></span>
+    </div>
+
+    <a class="skip-link" href="#main">跳到主内容</a>
+
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <a class="brand" href="./" aria-label="星轨画廊 首页">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="26" height="26" fill="none">
+              <rect x="5" y="7" width="10" height="12" rx="2.5" fill="#fff" opacity=".92" />
+              <rect x="17" y="13" width="10" height="12" rx="2.5" fill="#fff" opacity=".55" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <b>星轨画廊</b>
+            <i>Image Gallery</i>
+          </span>
+        </a>
+        <div class="topbar-actions">
+          <span class="pill mono" id="clock" aria-hidden="true">--:--</span>
+          <button class="icon-btn" id="theme-toggle" type="button" aria-label="切换深浅主题">
+            <svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <circle cx="12" cy="12" r="4.2" />
+              <path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" />
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 13.4A8.2 8.2 0 0 1 10.6 4a8.4 8.4 0 1 0 9.4 9.4Z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap hub" id="main">
+      <section class="hero">
+        <p class="eyebrow">Personal Collection</p>
+        <h1 class="hero-title">星轨画廊</h1>
+        <p class="hero-sub">
+          把照片放进 <code>photos/&lt;分类&gt;/</code> 目录，push 一下就会自动出现在这里。
+          瀑布流排布，点开灯箱，方向键随手翻。
+        </p>
+        <p class="stats mono" id="stats">正在读取图集…</p>
+      </section>
+
+      <nav class="toolbar" id="filters" aria-label="分类筛选">
+        <span class="toolbar-label">分类</span>
+        <div class="chips" id="chips"></div>
+      </nav>
+
+      <section class="grid" id="grid" aria-live="polite"></section>
+
+      <section class="empty" id="empty" hidden>
+        <div class="empty-card">
+          <div class="empty-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+              <rect x="6" y="12" width="36" height="26" rx="5" />
+              <path d="M6 30l10-9 8 7 6-5 12 9" stroke-linecap="round" />
+              <circle cx="18" cy="21" r="3" />
+            </svg>
+          </div>
+          <h2 id="empty-title">画廊还是空的</h2>
+          <p id="empty-desc">
+            把照片放进仓库的 <code>photos/&lt;分类&gt;/</code> 目录（分类名即文件夹名），
+            push 之后 CI 会自动生成清单并发布。
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="wrap foot">
+      <span class="mono">星轨画廊 · 纯静态 · GitHub Pages</span>
+      <span class="mono dim" id="foot-note"></span>
+    </footer>
+
+    <div class="lightbox" id="lightbox" hidden>
+      <div class="lb-backdrop" data-close></div>
+      <figure class="lb-figure">
+        <img id="lb-img" alt="" />
+        <figcaption class="lb-cap">
+          <span class="lb-title" id="lb-title"></span>
+          <span class="lb-meta mono" id="lb-meta"></span>
+        </figcaption>
+      </figure>
+      <button class="lb-btn lb-prev" id="lb-prev" type="button" aria-label="上一张">‹</button>
+      <button class="lb-btn lb-next" id="lb-next" type="button" aria-label="下一张">›</button>
+      <button class="lb-close" id="lb-close" type="button" aria-label="关闭">✕</button>
+      <span class="lb-counter mono" id="lb-counter"></span>
+    </div>
+
+    <script type="module" src="./assets/app.js?v=20261215.1"></script>
+  </body>
+</html>

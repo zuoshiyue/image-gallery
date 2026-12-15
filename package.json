@@ -1,0 +1,11 @@
+{
+  "name": "image-gallery",
+  "version": "1.0.0",
+  "private": true,
+  "description": "星轨画廊 · 个人图片集（纯静态，GitHub Pages）",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-manifest.mjs",
+    "dev": "node scripts/build-manifest.mjs && python3 -m http.server 8080"
+  }
+}
